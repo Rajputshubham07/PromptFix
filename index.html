@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptFix AI | Premium Prompt Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons SDK -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i data-lucide="sparkles" class="accent"></i>
+                <h1>Prompt<span>Fix</span></h1>
+            </div>
+            
+            <nav class="nav-items">
+                <button class="nav-btn active">
+                    <i data-lucide="plus"></i> New Project
+                </button>
+                
+                <div class="sidebar-group">
+                    <div class="group-label">
+                        <i data-lucide="history"></i> RECENT PROMPTS
+                    </div>
+                    <div id="history-list">
+                        <p class="empty-history">No history yet.</p>
+                    </div>
+                </div>
+
+                <button class="nav-btn">
+                    <i data-lucide="zap"></i> Templates
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-btn">
+                    <i data-lucide="settings"></i> Settings
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="status-badge glass">
+                        <i data-lucide="globe"></i>
+                        <span id="language-badge">Waiting...</span>
+                    </div>
+                    
+                    <div class="agent-selector glass">
+                        <i data-lucide="zap" class="accent"></i>
+                        <select id="agent-select" class="agent-select">
+                            <option value="GitHub Copilot">GitHub Copilot</option>
+                            <option value="Cursor">Cursor</option>
+                            <option value="Claude">Claude</option>
+                            <option value="Generic AI" selected>Generic AI</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="score-badge glass">
+                        <div id="header-score" class="score-val">0</div>
+                        <span>QS</span>
+                    </div>
+                    <div class="avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="editor-workspace">
+                <!-- Left: Input Box -->
+                <div class="input-section">
+                    <div class="section-label">
+                        <i data-lucide="message-square"></i> RAW PROMPT CONCEPT
+                    </div>
+                    <div class="card glass">
+                        <textarea id="prompt-input" placeholder="Type your idea in any language (English, Hindi, mixed)..."></textarea>
+                        <div class="action-row">
+                            <button id="find-errors-btn" class="secondary-btn">
+                                <i data-lucide="shield"></i> Find Errors
+                            </button>
+                            <button id="refine-btn" class="optimize-btn">
+                                <i data-lucide="sparkles"></i> Refine Prompt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Output Box -->
+                <div class="output-section">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="refine">Refined Prompt</button>
+                        <button class="tab" data-tab="errors">Error Analysis</button>
+                    </div>
+                    
+                    <div class="card glass relative">
+                        <!-- Loading Overlay -->
+                        <div id="loading-overlay" class="loading-overlay hidden">
+                            <div class="spinner-container">
+                                <i data-lucide="refresh-cw" class="spin main-spinner"></i>
+                                <i data-lucide="sparkles" class="pulse-sparkle"></i>
+                            </div>
+                            <h3 class="shimmer-text">Analyzing prompt...</h3>
+                            <p id="loading-status">Tailoring for Generic AI</p>
+                        </div>
+
+                        <!-- Refine Tab Content -->
+                        <div id="refine-content" class="output-tab-content active">
+                            <div id="refined-output" class="optimized-text">
+                                <div class="empty-state">Refined output will appear here.</div>
+                            </div>
+                            <div id="suggestions-area" class="suggestions-section hidden">
+                                <div class="s-label"><i data-lucide="sparkles"></i> SUGGESTIONS</div>
+                                <div id="suggestions-chips" class="s-chips"></div>
+                            </div>
+                        </div>
+
+                        <!-- Errors Tab Content -->
+                        <div id="errors-content" class="output-tab-content hidden">
+                            <div class="score-summary glass">
+                                <div class="score-circle">
+                                    <span id="circle-score">0</span>
+                                    <small>SCORE</small>
+                                </div>
+                                <div class="score-text">
+                                    <h4>Prompt Quality Score</h4>
+                                    <p id="score-description">Enter a prompt to start analysis.</p>
+                                </div>
+                            </div>
+                            <div id="error-list" class="error-list"></div>
+                        </div>
+
+                        <!-- Copy Button -->
+                        <button id="copy-btn" class="copy-btn glass hidden">
+                            <i data-lucide="copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
